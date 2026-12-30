@@ -1,0 +1,2 @@
+export const metadata={title:"Roleta de animes",description:"Escolha o próximo anime com a turma."}
+export default function Layout({children}:{children:React.ReactNode}){ return <html lang="pt-BR"><body>{children}</body></html> }

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roleta de animes</title>
+<meta name="description" content="Roleta para um grupo de amigos sortear o próximo anime para assistir junto.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/palco.css">
+<link rel="stylesheet" href="css/conta.css">
+<link rel="stylesheet" href="/css/club.css?v=9"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/css/deck.css?v=5"></head>
+<body>
+<a class="pula" href="#lista">Ir para a lista de animes</a>
+
+<header id="topo">
+  <a class="marca" href="#roleta">Roleta<br>de animes</a>
+  <nav id="nav" aria-label="Seções"></nav>
+  <div class="ferr">
+    <button class="eu" id="bEu" data-act="eu"></button>
+    <button class="bsom" id="bSom" data-act="somTroca"></button>
+    <button class="bmenu" id="bMenu" data-act="menu" aria-haspopup="dialog">Menu</button>
+  </div>
+  <div id="aviso" role="status" hidden><p></p><button data-act="fechaAviso" aria-label="Fechar aviso"></button></div>
+</header>
+
+<dialog id="odds" aria-labelledby="oddsTitle">
+  <header><h2 id="oddsTitle">Chances de cada anime</h2>
+    <button class="fech" data-act="fecha" aria-label="Fechar probabilidades">✕</button>
+    <p id="oddsInfo"></p>
+  </header>
+  <ul id="oddsRows"></ul>
+</dialog>
+
+<main>
+<section id="roleta" aria-labelledby="tRoleta">
+  <h1 class="so" id="tRoleta">Roleta de animes</h1>
+  <div id="palco"></div>
+  <div class="cena">
+    <div id="pend"></div>
+    <div class="foco">
+      <div id="nomeFoco"></div>
+      <div id="dadosFoco"></div>
+      <button id="showOdds" data-act="odds" aria-haspopup="dialog" disabled>Ver probabilidades</button>
+    </div>
+    <div class="mando">
+      <div id="sala"></div>
+      <p id="spinHint">Carregando a sala…</p><fieldset class="modo" hidden><legend>Fatias</legend>
+        <label><input type="radio" name="modo" id="mIgual" value="igual" checked><span>Igual</span></label>
+        <label><input type="radio" name="modo" id="mVoto" value="voto"><span>Pelos votos</span></label>
+      </fieldset>
+      <button id="girar" disabled data-act="voteList">…</button>
+      <p id="resumo"></p>
+    </div>
+    <div id="faixa" role="group" aria-label="Animes na roda e tamanho das fatias."></div>
+  </div>
+  <p class="so" id="anuncio" aria-live="polite"></p>
+</section>
+
+<section id="noar" aria-labelledby="tNoar">
+  <div id="noarC"></div>
+  <div class="sessao">
+    <div id="sesC"></div>
+    <form id="fSessao" autocomplete="off">
+      <label class="campo"><span>Dia e hora</span><input type="datetime-local" id="sesQ"></label>
+      <label class="campo cresce"><span>Recado</span><input id="sesN" maxlength="120" placeholder="Call no Discord, episódios 1 a 3"></label>
+      <button class="bt">Salvar sessão</button>
+      <button type="button" class="bt vazado" data-act="sesLimpa" id="sesLimpa" hidden>Desmarcar</button>
+    </form>
+  </div>
+</section>
+
+<section id="lista" aria-labelledby="tLista">
+  <div class="cab">
+    <h2 id="tLista">Na roleta</h2>
+    <p id="listaN"></p>
+    <div class="busca">
+      <label class="campo cresce"><span>Buscar</span><input type="search" id="q" placeholder="Título, gênero ou amigo"></label>
+      <label class="campo"><span>Ordem</span><select id="ord"><option value="voto">Mais votados</option><option value="mal">Maior nota no MAL</option><option value="mem">Mais membros no MAL</option><option value="curto">Mais curto</option><option value="novo">Mais recente</option><option value="az">A a Z</option></select></label>
+    </div>
+  </div>
+  <div id="friends"></div><div class="muro"><div id="listaC"></div></div>
+</section>
+
+<section id="mural" aria-labelledby="titleWall">
+ <div class="cab"><h2 id="titleWall">Mural da turma</h2><div class="acoes"><button class="bt" id="wallEdit" data-act="eu">Entrar no mural</button><button class="bt vazado" data-act="share">Copiar link</button><button class="lig" id="pauseStreet" data-act="pauseWall" hidden>Pausar mural</button></div></div>
+ <div class="sky"><div class="moon"></div><div class="city"></div><div class="rail"></div><div id="street"></div></div>
+ <div id="notes"></div>
+</section>
+<section id="sorteados" aria-labelledby="tSort">
+  <div class="cab"><h2 id="tSort">Já sorteados</h2><div class="filtros" id="fSort" role="group" aria-label="Filtrar por situação"></div></div>
+  <div id="sortC"></div>
+  <form id="fMarcar" hidden>
+    <h3>Vocês já viram algum da lista?</h3>
+    <label class="campo cresce"><span>Anime</span><select id="mkA"></select></label>
+    <label class="campo"><span>Situação</span><select id="mkS"><option value="done">Terminado</option><option value="watching">Ainda vendo</option><option value="dropped">Dropado</option><option value="paused">Pausado</option></select></label>
+    <button class="bt">Marcar</button>
+  </form>
+</section>
+
+<section id="trilha" aria-labelledby="tTrilha">
+ <div class="deckHeader">
+  <h2 id="tTrilha">OP &amp; ED</h2>
+  <div id="songTypes" role="group" aria-label="Tipo de música"></div>
+ </div>
+ <div class="vitrola">
+  <div class="mediaStage"><div id="vinylStage" class="prato"><canvas id="discoEsp" aria-hidden="true"></canvas><button type="button" class="disco" id="disco" data-act="playSong" aria-label="Reproduzir" disabled></button></div>
+   <video id="songClip" controls playsinline preload="metadata" aria-label="Clipe da faixa selecionada" hidden></video>
+  </div>
+  <div class="tocando">
+   <div id="trilhaC"></div>
+   <div class="songNav">
+    <button data-act="prevSong" aria-label="Faixa anterior" id="prevSong"></button>
+    <audio controls preload="metadata" id="songAudio" aria-label="Reprodutor de música" hidden></audio>
+    <span id="songState" role="status" hidden></span>
+    <button data-act="nextSong" aria-label="Próxima faixa" id="nextSong"></button>
+   </div>
+   <div class="deckTools"><button id="toggleClip" data-act="toggleClip" hidden>Assistir ao clipe</button><div id="songActions"></div></div>
+   <div id="quickRank"></div>
+   <input id="fileMP3" type="file" accept=".mp3,audio/mpeg" hidden>
+   <div id="uploadInfo" role="status"></div>
+  </div>
+ </div>
+ <div id="tierBoard">
+  <div class="boardHead">
+   <div><h3 id="tierTitle">Tier list de OP</h3><p id="tierProgress"></p></div>
+   <label class="campo"><span>Ver lista de</span><select id="tierMember"></select></label>
+  </div>
+  <div id="tierGrid"></div>
+  <div class="boardHead unranked">
+   <h4 id="pendingTitle">Sem nota</h4>
+   <label class="campo"><span class="so">Buscar faixa sem nota</span><input type="search" id="trackSearch" placeholder="Anime, música ou artista"></label>
+  </div>
+  <div id="songQueue"></div>
+  <p class="recordHelp">Toque numa capa para ouvir a faixa. Use “Assistir ao clipe” para ver o vídeo. Na sua lista, use as letras de S a F ou arraste a capa para uma linha. As notas ficam visíveis para quem tiver o link.</p>
+ </div>
+</section>
+
+<section id="raiox" aria-labelledby="tRaio">
+  <div class="cab"><h2 id="tRaio">Raio-x</h2>
+    <div class="eixos">
+      <label class="campo"><span>Na vertical</span><select id="eixoY"></select></label>
+      <label class="campo"><span>Na horizontal</span><select id="eixoX"></select></label>
+    </div>
+  </div>
+  <p id="raioF"></p>
+  <div class="raio">
+    <div id="disp"></div>
+    <div class="med"><div class="filtros" id="fMet" role="group" aria-label="Escolher medida"></div><p id="metDesc"></p><ol id="barras"></ol></div>
+  </div>
+</section>
+
+<section id="resenhas" aria-labelledby="tRes">
+  <div class="cab"><h2 id="tRes">Resenhas</h2><div class="filtros" id="fRev" role="group" aria-label="Filtrar resenhas por anime"></div></div>
+  <div id="revC"></div>
+  <form id="fRes" autocomplete="off">
+    <div class="fr-cab"><h3 id="resTit">Escrever a sua</h3><div class="notao"><output id="rNo" for="rN">8</output><label for="rN">Nota geral</label><input type="range" id="rN" min="0" max="10" step="0.5" value="8"></div></div>
+    <div class="fr-meio">
+      <div class="dupla">
+        <label class="campo cresce"><span>Título</span><select id="rA"></select></label>
+        <label class="campo"><span>Como você está</span><select id="rS"><option value="done">Terminei</option><option value="watching">Estou vendo</option><option value="dropped">Dropei</option></select></label>
+      </div>
+      <label class="campo"><span>Resenha</span><textarea id="rX" rows="7" maxlength="4000" placeholder="O que funcionou, o que cansou, para quem você indicaria"></textarea></label>
+      <label class="tick"><input type="checkbox" id="rP"><span>Tem spoiler. O texto fica escondido até alguém abrir.</span></label>
+    </div>
+    <div class="fr-fim">
+      <div class="subs">
+        <label><span>História</span><output id="rHo">8</output><input type="range" id="rH" min="0" max="10" value="8"></label>
+        <label><span>Visual</span><output id="rVo">8</output><input type="range" id="rV" min="0" max="10" value="8"></label>
+        <label><span>Trilha e vozes</span><output id="rTo">8</output><input type="range" id="rT" min="0" max="10" value="8"></label>
+        <label><span>Diversão</span><output id="rDo">8</output><input type="range" id="rD" min="0" max="10" value="8"></label>
+      </div>
+      <label class="campo"><span>Personagem favorito</span><select id="rF"></select></label>
+      <button class="bt" id="rOk">Publicar resenha</button>
+    </div>
+  </form>
+</section>
+
+<section id="placar" aria-labelledby="tPlacar">
+  <h2 id="tPlacar">Placar</h2>
+  <div id="nums"></div>
+  <div class="pl-rank"><h3>Ranking do grupo</h3><div id="rank"></div></div>
+  <div class="pl-gente"><h3>Participantes</h3><div id="gente"></div></div>
+  <div class="pl-hist"><h3>Histórico de giros</h3><ol id="hist"></ol></div>
+</section>
+</main>
+
+<footer>
+  <p>Capas e dados complementares do AniList. Notas, membros e posições da seleção original lidos no <a href="https://myanimelist.net" target="_blank" rel="noopener">MyAnimeList</a> e no <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a> em 20 de dezembro de 2026. Esses números não se atualizam sozinhos.</p>
+  <p>Pôsteres, banners e personagens pertencem aos seus estúdios e autores e aparecem aqui só para identificar cada anime. Os créditos e links das faixas estão na seção OP &amp; ED.</p>
+</footer>
+
+<dialog id="menu" aria-label="Menu"><button class="fech" data-act="fecha" aria-label="Fechar menu"></button><nav id="menuL" aria-label="Seções"></nav></dialog>
+<dialog id="ficha" aria-label="Ficha do anime"><div id="fichaC"></div></dialog>
+<dialog id="novo" aria-labelledby="tNovo"><button class="fech" data-act="fecha" aria-label="Fechar"></button>
+  <form id="fNovo" autocomplete="off">
+    <div id="novoV" aria-hidden="true"></div>
+    <div class="nv-campos">
+      <h2 id="tNovo">Colocar outro anime</h2>
+      <label class="campo g4"><span>Nome</span><input id="nT" required maxlength="80"></label>
+      <label class="campo g2"><span>Episódios</span><input id="nE" type="number" min="1" max="2000" inputmode="numeric"></label>
+      <label class="campo g2"><span>Minutos por episódio</span><input id="nD" type="number" min="1" max="300" value="24" inputmode="numeric"></label>
+      <label class="campo g2"><span>Ano</span><input id="nA" type="number" min="1950" max="2100" inputmode="numeric"></label>
+      <label class="campo g2"><span>Nota no MAL</span><input id="nN" type="number" min="1" max="10" step="0.01" inputmode="decimal"></label>
+      <label class="campo g4"><span>Link do MAL ou AniList</span><input id="nL" type="url" placeholder="https://"></label>
+      <label class="campo g4"><span>Por que esse?</span><input id="nP" maxlength="200"></label>
+      <button class="bt g4">Colocar na roleta</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="quem" aria-labelledby="tQuem"><button class="fech" data-act="fecha" aria-label="Fechar"></button>
+  <form id="fEu" autocomplete="off">
+    <div class="qm-topo"><div id="euV" aria-hidden="true"></div><div><h2 id="tQuem">Quem é você?</h2><label class="campo"><span>Apelido</span><input id="euN" required maxlength="24"></label></div></div>
+    <p>Escolha um rosto</p><div id="euF" role="radiogroup" aria-label="Rosto"></div>
+    <div class="personal">
+ <label class="campo"><span>Recado no mural</span><input id="bio" maxlength="140" placeholder="Quem topa maratonar no sábado?"></label>
+ <label class="tick"><input type="checkbox" id="walking" checked><span>Passear pelo mural com meu nome</span></label>
+ <div class="upload"><div id="spritePreview"></div><label class="campo"><span>Personagem em PNG (opcional, até 4 MB)</span><input id="sprite" type="file" accept="image/png"></label></div>
+ <label class="tick" id="removeLabel" hidden><input type="checkbox" id="removeImage"><span>Remover PNG e usar meu avatar</span></label>
+ <p id="euErro" role="alert"></p></div><div class="acoes"><button class="bt">Salvar perfil</button><button type="button" class="bt vazado" data-act="fecha">Agora não</button></div>
+  </form>
+  <div id="euConta" hidden></div>
+</dialog>
+<dialog id="conta" aria-labelledby="tConta"><button class="fech" data-act="fecha" aria-label="Fechar"></button><div class="ct-arte" id="contaA" aria-hidden="true"></div><div class="ct-c" id="contaC"></div></dialog>
+<dialog id="moderation" aria-labelledby="modTitle" aria-describedby="modText">
+ <h2 id="modTitle">Moderação</h2>
+ <img id="modImage" alt="Imagem selecionada" hidden>
+ <p id="modText"></p>
+ <p id="modError" role="alert"></p>
+ <div class="acoes"><button type="button" autofocus data-act="fecha" class="bt vazado">Cancelar</button><button type="button" class="bt" id="modConfirm">Remover</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="data.js?v=10"></script>
+<script src="musica.js"></script>
+<script src="palco.js?v=10"></script>
+<script src="deck.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* conta, código do grupo e cuidados do dono */
+.eu.fora { padding: 0 18px 0 6px; border-radius: 999px; background: var(--cor); color: var(--sobre-cor) }
+@media (max-width: 479px) { .eu.fora { padding: 0 16px } .eu.fora > span:last-child { display: block } .eu.fora > .rosto { display: none } }
+#conta { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 22px; overflow: auto }
+#conta[open] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
+.ct-arte { background: var(--cor); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; min-height: 100% } .ct-arte img { width: 118%; max-width: none; max-height: 560px; object-fit: contain; object-position: 50% 100%; display: block }
+.ct-c { padding: 36px clamp(20px, 4vw, 44px) 28px } .ct-c h2 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 10px; padding-right: 54px } .ct-c form { display: grid; gap: 14px; margin-top: 18px }
+.ct-g { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 20px; border-radius: 999px; background: #fff; color: #1f1f1f; font-weight: 700; font-size: 17px } .ct-g svg { width: 22px; height: 22px } .ct-g:disabled { opacity: .5 }
+.ct-ou { margin-top: 16px; font-size: 14px; color: var(--tx2); text-align: center } .ct-ou + form { margin-top: 6px }
+.ct-e:empty, #euErro:empty { display: none } .ct-e, #euErro { padding: 10px 14px; border-radius: 12px; background: #ffd9d4; color: #5a0d05; font-weight: 700; font-size: 15px } .ct-e.bom { background: var(--sup); color: var(--tx) }
+.ct-q { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 16px; font-size: 15px; overflow-wrap: anywhere } .ct-q .lig { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px } .ct-d { margin-left: auto } .ct-p { font-size: 14px; color: var(--tx2) }
+#ctCod, .gp-cod { font-weight: 900; letter-spacing: .14em; text-transform: uppercase } #ctCod { font-size: 22px }
+#euConta { padding: 20px clamp(18px, 4vw, 40px) 28px; background: var(--fundo2); display: grid; gap: 14px; overflow-wrap: anywhere } #euConta[hidden] { display: none } .perigo.bt { background: #ffd9d4; color: #5a0d05 }
+#grupo { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 22px; overflow: auto } #grupoC { padding: 36px clamp(18px, 4vw, 44px) } #grupoC h2 { font-size: clamp(34px, 5vw, 48px); padding-right: 54px } #grupoC section { margin-top: 32px; display: grid; gap: 12px } #grupoC h3 { font-size: 22px }
+.gp-cod { font-size: clamp(30px, 7vw, 52px); line-height: 1.1; user-select: all }
+.gp-l { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0 } .gp-l li { display: flex; align-items: center; gap: 14px; min-height: 60px } .gp-l p { display: grid; line-height: 1.3; min-width: 0; flex: 1 } .gp-l span { font-size: 14px } .gp-l .nao .rosto, .gp-l .nao p { opacity: .6 }
+@media (max-width: 699px) { #conta[open] { grid-template-columns: minmax(0, 1fr) } .ct-arte { display: none } .ct-c { padding-top: 28px } .gp-l .bt { padding: 8px 14px; font-size: 14px } }

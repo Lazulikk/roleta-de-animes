@@ -1,0 +1,80 @@
+/* Palco e revelação. As cores vêm de a.p, escritas pelo palco.js em --pl-* (palco) e --rv-* (revelação). */
+@property --pl-fundo { syntax: "<color>"; inherits: true; initial-value: #1d2a5c }
+@property --pl-fundo2 { syntax: "<color>"; inherits: true; initial-value: #101a42 }
+@property --pl-cor { syntax: "<color>"; inherits: true; initial-value: #6f86e8 }
+@property --pl-luz { syntax: "<color>"; inherits: true; initial-value: #ffd98a }
+
+.palco { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--pl-fundo); --batida: 0; user-select: none; -webkit-user-select: none; transition: --pl-fundo .6s, --pl-fundo2 .6s, --pl-luz .6s }
+.palco > * { position: absolute; left: 0; top: 0 }
+.pl-fundo, .pl-anel, .pl-anelcss { width: 100%; height: 100%; display: block; pointer-events: none }
+
+/* letreiro japonês, atrás do anel */
+.pl-nome { width: 100%; height: 100%; will-change: transform; color: var(--pl-cor); line-height: 1; pointer-events: none }
+.pl-bloco { position: absolute; inset: 0; transform: scale(calc(1 + var(--batida) * .022)) }
+.pl-linha { position: absolute; white-space: nowrap; line-height: 1 }
+.pl-linha + .pl-linha { color: color-mix(in srgb, var(--pl-cor) 34%, var(--pl-fundo)) }
+.pl-linha span { display: inline-block; will-change: transform, opacity }
+
+/* ponteiro que bate em cada painel */
+.pl-agulha { transform-origin: 20px 4px; margin: -40px 0 0 -20px; overflow: visible; will-change: transform; pointer-events: none }
+.pl-agulha path { fill: var(--pl-luz) }
+
+/* personagem */
+.pl-gente { width: 100%; height: 100%; will-change: transform; pointer-events: none }
+/* quadro de mangá (palco e revelação) */
+.qd { position: absolute; will-change: transform; --corte: polygon(17% 0, 100% 4%, 100% 95%, 0 100%) }
+.qd { --qd-cor: var(--pl-cor); --qd-luz: var(--pl-luz); --qd-fundo: var(--pl-fundo) }
+.qd-corte { position: absolute; inset: 0; clip-path: var(--corte); background: var(--qd-fundo) }
+.qd-papel { position: absolute; inset: 7px 0 7px 9px; clip-path: var(--corte); background: var(--qd-tom) }
+.qd-papel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--qd-fundo) 36%, transparent 39%) 0 0 / 18px 18px, radial-gradient(circle, var(--qd-fundo) 36%, transparent 39%) 9px 9px / 18px 18px; opacity: .22; -webkit-mask: linear-gradient(215deg, #000, transparent 60%); mask: linear-gradient(215deg, #000, transparent 60%) }
+.qd img { position: absolute; display: block; max-width: none; will-change: transform }
+.qd-so .qd-corte { display: none }
+.pl-gente .qd img { transform-origin: 50% 100%; scale: calc(1 + var(--batida) * .014) }
+.pl-sombra { width: 100%; height: 100%; pointer-events: none; opacity: .8; transition: opacity .4s; background: radial-gradient(46% 70% at 88% 74%, var(--pl-fundo) 8%, transparent 78%) }
+.pl-gira .pl-sombra, .pl-comquadro .pl-sombra { opacity: 0 }
+/* apoio para o texto do site: a cor do fundo sobe da base */
+.pl-veu { width: 100%; height: 100%; pointer-events: none; background: linear-gradient(to top, var(--pl-fundo) calc(var(--pl-pe, 200px) * .7), transparent calc(var(--pl-pe, 200px) * 1.35)) }
+.pl-largo .pl-veu { background: linear-gradient(to top, var(--pl-fundo) 4%, transparent calc(var(--pl-pe, 200px) * 1.05)) }
+
+.pl-toque { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent }
+.pl-toque.pl-arrasta { cursor: grabbing !important }
+.pl-gira .pl-toque { cursor: default !important }
+.pl-moldura { display: none; border: 3px solid var(--pl-luz); border-radius: 10px; pointer-events: none }
+.pl-toque:focus-visible + .pl-moldura { display: block }
+
+/* sem WebGL */
+.pl-semgl .pl-fundo { display: none }
+.pl-semgl::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--pl-cor) 32%, transparent 35%) 0 0 / 24px 24px, radial-gradient(circle, var(--pl-cor) 32%, transparent 35%) 12px 12px / 24px 24px; opacity: .2; -webkit-mask: linear-gradient(200deg, #000 5%, transparent 62%); mask: linear-gradient(200deg, #000 5%, transparent 62%) }
+.pl-anelcss { transform-style: flat }
+.pl-anelcss > div { position: absolute; left: 0; top: 0; background-size: cover; border-radius: 5px; overflow: hidden; will-change: transform; backface-visibility: hidden }
+.pl-anelcss b { position: absolute; inset: auto 8% 6% 8%; font: 900 clamp(22px, 3vw, 44px)/1.05 "Zen Kaku Gothic New", sans-serif; overflow-wrap: anywhere }
+.pl-anelcss i { position: absolute; inset: 0 }
+
+/* ---------- revelação ---------- */
+html.rv-aberta { overflow: hidden }
+.revela { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; outline: none; display: none }
+.revela[open] { display: block }
+.revela::backdrop { background: transparent }
+.rv-cena { position: absolute; inset: 0; overflow: hidden }
+.rv-cena > * { position: absolute }
+.rv-poster { background: var(--rv-cor) center / cover; will-change: transform }
+.rv-campo { left: 50%; top: 46%; width: 150vmax; height: 150vmax; border-radius: 50%; background: var(--rv-cor); transform: translate(-50%, -50%); will-change: transform }
+.rv-trama { left: 0; top: 0; width: 100%; opacity: 1 }
+.rv-faixa { will-change: transform }
+.rv-vao { position: absolute; inset: 0; clip-path: var(--corte); background: var(--rv-sup) }
+.rv-vao img { position: absolute; display: block; max-width: none; will-change: transform }
+.rv-q { --qd-cor: var(--rv-cor); --qd-luz: var(--rv-luz); --qd-fundo: var(--rv-fundo) }
+.rv-q .qd-papel { inset: 0 }
+.rv-base { position: absolute; left: 0; right: 0; bottom: 0 }
+.rv-chao { position: absolute; inset: 0; background: var(--rv-fundo) }
+.rv-dentro { position: relative; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 14px 40px 36px }
+.rv-titulo { margin: 0 0 20px; color: var(--rv-luz); font-weight: 400; line-height: 1.04; letter-spacing: 0; text-wrap: nowrap }
+.rv-linha { display: block }
+.rv-pal { display: inline-block; white-space: nowrap }
+.rv-titulo b { display: inline-block; font-weight: inherit; will-change: transform, opacity }
+.rv-papel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.rv-x { position: absolute; right: 16px; top: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--rv-fundo); color: #fff; cursor: pointer }
+.rv-x:hover { background: var(--rv-sup) }
+.rv-x:focus-visible { outline: 3px solid var(--rv-luz); outline-offset: 3px }
+@media (max-width: 819px) { .rv-dentro { padding: 12px 20px 24px } .rv-titulo { margin-bottom: 14px } }
+@media (prefers-reduced-motion: reduce) { .palco { transition: none } .pl-sombra { transition: none } }
