@@ -27,4 +27,8 @@ Em produção, use a identidade autenticada do Sites, o banco D1 em `DB` e o buc
 - [app/api/club/route.ts](app/api/club/route.ts) controla as permissões, os votos e o sorteio compartilhado.
 - [db/](db/) e [drizzle/](drizzle/) definem o banco e a migração inicial.
 
+A [planilha das 44 faixas](faixas-atualizadas.csv) contém títulos, artistas, obras, durações e dados dos vídeos. O [catálogo do aplicativo](public/data.js) associa cada faixa ao seu identificador.
+
+O player usa o áudio salvo no R2 quando há um envio disponível. Para testar com áudio próprio localmente, salve um MP3 autorizado em `public/records/<id>.mp3` usando o campo `id` da faixa no catálogo. A pasta é ignorada pelo Git.
+
 O repositório mantém os créditos e o catálogo de faixas. Os arquivos de músicas, os clipes, a lista privada de acesso e os dados do clube em produção ficam fora do repositório.
