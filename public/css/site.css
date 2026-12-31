@@ -379,15 +379,31 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .re-m { font-size: 14px; color: var(--tx2) }
 .re-r { display: flex; flex-wrap: wrap; gap: 4px } .re-r button { min-height: 44px; padding: 4px 14px; border-radius: 999px; font-size: 15px; font-weight: 700; background: var(--leve) } .re-r button[aria-pressed=true] { background: var(--cor); color: var(--sobre-cor) } .re-r button b { font-weight: 900 }
 @media (hover: hover) { .re-r button:not([aria-pressed=true]):hover { background: var(--leve2) } }
-.re-a { overflow: hidden; background: var(--sup) } .re-a img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--sai) } @media (hover: hover) { .re-a:hover img { transform: scale(1.04) } }
-.rev.capa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr auto auto auto; column-gap: clamp(28px, 5vw, 88px); padding-right: var(--g); min-height: 640px }
-.capa > * { grid-column: 2 } .capa .re-a { grid-column: 1; grid-row: 1 / -1; position: relative; min-height: 560px } .capa .re-a > * { position: absolute; inset: 0 }
-.capa .re-n { font-size: clamp(130px, 21vw, 330px); margin: clamp(28px, 4vw, 60px) 0 0 -.05em; grid-row: 1 }
+
+.rev { container-type: inline-size }
+.re-a {
+  position: relative; display: grid; place-items: center; flex: none; overflow: hidden;
+  height: clamp(112px, 22cqw, 230px); background: var(--fundo);
+  border-bottom: 4px solid var(--cor);
+}
+.re-title {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 0 6%; text-align: center;
+  font-weight: 900; font-size: clamp(16px, 4cqw, 36px); line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere;
+  color: var(--tx); background:
+    linear-gradient(105deg, var(--fundo), transparent 170%),
+    radial-gradient(var(--luz) 20%, transparent 23%) 0 0 / 11px 11px, var(--sup);
+}
+.re-a > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--sai) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .re-a:hover > img { transform: scale(1.04) } }
+.rev.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 4vw; padding: 0 var(--g) }
+.capa > * { grid-column: 2 }
+.capa .re-a { grid-column: 1 / -1; margin-inline: calc(-1 * var(--g)); height: clamp(144px, 21vw, 360px) }
+.capa .re-n { font-size: min(14vw, 228px); margin-top: clamp(28px, 4vw, 60px); text-align: center }
 .capa .re-q { margin: clamp(40px, 4.4vw, 60px) 0 20px } .capa .re-x { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.45; font-weight: 700; max-width: 26em } .capa.longo .re-x { font-size: 19px; font-weight: 400; line-height: 1.7; max-width: 38em } .capa .bt { justify-self: start; align-self: start }
 .capa .re-s { margin: 32px 0 18px; max-width: 720px } .capa .re-r { margin: 14px 0 clamp(28px, 4vw, 56px) }
 .rev-c { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 6px 0 0 } .rev-c .rev { grid-column: span var(--s3); display: flex; flex-direction: column; gap: 18px; padding: 0 clamp(20px, 2.4vw, 36px) 24px; background: var(--sup) } .rev-c .re-s { margin-top: auto }
 @media (max-width: 1099px) { .capa .re-s { grid-template-columns: 1fr 1fr } .rev-c .rev { grid-column: span var(--s2) } } @media (max-width: 699px) { .rev-c .rev { grid-column: 1 / -1 } }
-.rev-c .re-a { display: none } .rev-c .longo .re-a { display: block; height: 170px; margin: 0 calc(clamp(20px, 2.4vw, 36px) * -1) } .rev-c .re-n { font-size: 96px; margin: 34px 0 4px -.04em } .rev-c .re-x { font-size: 21px; font-weight: 700; line-height: 1.45 } .rev-c .longo .re-x { font-size: 17px; font-weight: 400; line-height: 1.65 } .rev-c .re-s { grid-template-columns: 1fr 1fr } .rev-c .bt { align-self: flex-start }
+.rev-c .re-a { margin-inline: calc(clamp(20px, 2.4vw, 36px) * -1) } .rev-c .re-n { font-size: clamp(64px, 13cqw, 96px); margin: 8px 0 4px -.04em } .rev-c .re-x { font-size: 21px; font-weight: 700; line-height: 1.45 } .rev-c .longo .re-x { font-size: 17px; font-weight: 400; line-height: 1.65 } .rev-c .re-s { grid-template-columns: 1fr 1fr } .rev-c .bt { align-self: flex-start }
 .rev-v { margin: 0 var(--g); padding: clamp(48px, 8vw, 110px) clamp(24px, 6vw, 90px); background: var(--fundo); font-size: clamp(24px, 3.4vw, 46px); font-weight: 900; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
 #fRes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 4fr); gap: 28px clamp(28px, 4vw, 64px); padding: clamp(56px, 7vw, 110px) var(--g) clamp(64px, 8vw, 120px) } #fRes > div { display: grid; gap: 18px; align-content: start }
 #fRes h3 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1; letter-spacing: -.03em; text-wrap: balance } .notao { display: grid } .notao output { font-size: clamp(110px, 13vw, 200px); font-weight: 900; line-height: .95; letter-spacing: -.06em; color: var(--cor); font-variant-numeric: tabular-nums } .notao label { font-weight: 700 }
@@ -395,7 +411,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 #rOk { min-height: 60px; font-size: 19px } #fRes.fechado { display: none } .rev-v:last-of-type { margin-bottom: 0 } #resenhas:has(#fRes.fechado) { padding-bottom: clamp(56px, 8vw, 110px) }
 @media (max-width: 1099px) { #fRes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .fr-cab { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: end } .notao { grid-template-columns: auto 1fr; align-items: center; column-gap: 20px } .notao output { grid-row: 1 / span 2; font-size: 110px; min-width: 1.5em } .notao label { align-self: end } .notao input { align-self: start } }
 @media (max-width: 699px) {
-  .rev.capa { display: block; padding: 0 var(--g) 24px; min-height: 0 } .capa .re-a { display: block; width: calc(100% + 2 * var(--g)); min-height: 0; height: 96vw; margin: 0 calc(var(--g) * -1) } .capa .re-a img { object-position: 50% 12% } .capa .re-n { font-size: 40vw; margin: -.36em 0 0 -.04em; position: relative } .capa .re-q { margin-top: 40px } .re-s { grid-template-columns: 1fr 1fr } .capa .re-r { margin-bottom: 0 }
+  .rev.capa { display: block; padding-bottom: 24px } .capa .re-a { width: calc(100% + 2 * var(--g)); height: clamp(112px, 29vw, 160px) } .capa .re-n { font-size: 24vw; text-align: left } .capa .re-q { margin-top: 24px } .re-s { grid-template-columns: 1fr 1fr } .capa .re-r { margin-bottom: 0 }
   #fRes, .fr-cab { grid-template-columns: minmax(0, 1fr) } .notao output { font-size: 92px }
 }
 
@@ -456,3 +472,134 @@ dialog[open] { animation: abre .45s var(--sai) } @keyframes abre { from { opacit
 
 @media (prefers-reduced-motion: reduce) { :root { transition: none } html { scroll-behavior: auto } *, ::before, ::after { animation: none !important; transition: none !important } }
 @media print { #topo, #palco { display: none } }
+
+
+/* Favorite character and score */
+.re-score { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0 }
+.fav-pick { max-width: 100%; display: flex; align-items: center; gap: clamp(10px, 3cqw, 18px); min-width: 0 }
+.fav-label { min-width: 0; text-align: right; color: var(--tx2); font-size: .8125rem; line-height: 1.25 }
+.fav-label b { display: block; font-size: clamp(1rem, 4cqw, 1.375rem); font-weight: 900; color: var(--tx); overflow-wrap: anywhere; text-wrap: balance }
+.fav-portrait {
+  --size: clamp(78px, 24cqw, 132px);
+  position: relative; flex: none; display: block; width: var(--size); height: var(--size);
+  border-radius: 50%; background: var(--cor); box-shadow: 0 0 0 3px var(--sup), 0 5px 0 3px var(--tinta);
+}
+.fav-art {
+  position: absolute; inset: 4px; overflow: hidden; border-radius: inherit;
+  border: 2px solid white; background: linear-gradient(145deg, var(--luz), var(--cor));
+}
+.fav-art img { position: absolute; width: 100%; max-width: none; height: auto; left: 0; top: 0 }
+.fav-heart {
+  position: absolute; right: 2%; bottom: -1%; width: 33%; height: 33%; padding: 6%;
+  background: var(--cor); border-radius: 50%; color: var(--sobre-cor); transform: rotate(12deg);
+  box-shadow: 0 0 0 2px var(--sup);
+}
+.fav-heart svg { width: 100%; height: 100%; fill: currentColor }
+.rev-c .fav-portrait { margin-top: -38px }
+.capa .re-score { grid-area: 2 / 1 / span 5; flex-direction: column; justify-content: flex-start; gap: clamp(36px, 3.6vw, 64px); padding-bottom: 32px }
+.capa .fav-pick { flex-direction: row-reverse }
+.capa .fav-label { text-align: left }
+.capa .fav-portrait { --size: clamp(92px, 10cqw, 164px); box-shadow: 0 6px 0 var(--tinta) }
+@media (max-width: 699px) {
+  .capa .re-score { flex-direction: row; justify-content: space-between; padding: 0; margin-top: 20px; gap: 12px }
+  .capa .re-score .re-n { margin-top: 0; font-size: min(21vw, 96px) }
+  .capa .fav-pick { flex-direction: row }
+  .capa .fav-label { text-align: right }
+  .capa .fav-portrait { --size: clamp(78px, 24cqw, 116px); margin-top: -36px }
+}
+@container (max-width: 310px) {
+  .fav-pick { flex-direction: column-reverse; gap: 10px }
+  .fav-label { text-align: center }
+  .rev-c .re-n { font-size: 18cqw }
+  .capa .fav-pick { flex-direction: column-reverse }
+  .capa .fav-label { text-align: center }
+}
+.favorite-field { display: flex; align-items: center; gap: 12px }
+.favorite-field select { min-width: 0; flex: 1 }
+#favPreview:empty { display: none }
+#favPreview .fav-portrait { --size: 52px; box-shadow: none }
+#favPreview .fav-art { inset: 2px; border-width: 1px }
+
+.fav-art .rosto { width: 100%; height: 100% }
+/* Portrait framing for each illustration. */
+.fav-art [data-art="lv1maou-0"] { width: 156.3%; left: -45.3%; top: -6.2% }
+.fav-art [data-art="lv1maou-1"] { width: 147.1%; left: -27.9%; top: 0% }
+.fav-art [data-art="lv1maou-2"] { width: 393%; left: -3%; top: -11% }
+.fav-art [data-art="lv1maou-3"] { width: 156.3%; left: -15.6%; top: -6.2% }
+.fav-art [data-art="lv1maou-4"] { width: 393.2%; left: -288.2%; top: -22.2% }
+.fav-art [data-art="oddtaxi-0"] { width: 225.6%; left: -125.6%; top: -15.2% }
+.fav-art [data-art="oddtaxi-1"] { width: 250%; left: -88%; top: -34% }
+.fav-art [data-art="oddtaxi-4"] { width: 161.3%; left: -30.6%; top: -11.8% }
+.fav-art [data-art="greatpretender-0"] { width: 149.3%; left: -23.1%; top: 0% }
+.fav-art [data-art="greatpretender-1"] { width: 167%; left: -67%; top: 0% }
+.fav-art [data-art="greatpretender-3"] { width: 111.1%; left: -11.1%; top: -0.3% }
+.fav-art [data-art="fourseasons-0"] { width: 203%; left: -90%; top: -6% }
+.fav-art [data-art="fourseasons-1"] { width: 163.9%; left: -18.9%; top: -10.7% }
+.fav-art [data-art="fourseasons-2"] { width: 113.6%; left: -12.5%; top: 0% }
+.fav-art [data-art="fourseasons-3"] { width: 113.6%; left: 0%; top: 0% }
+.fav-art [data-art="fourseasons-4"] { width: 122%; left: -17.1%; top: -7.8% }
+.fav-art [data-art="deathparade-0"] { width: 255%; left: -113%; top: -15% }
+.fav-art [data-art="deathparade-1"] { width: 222.2%; left: -30%; top: -20.7% }
+.fav-art [data-art="deathparade-2"] { width: 163.9%; left: -35.2%; top: 0% }
+.fav-art [data-art="deathparade-3"] { width: 164%; left: -18%; top: -4% }
+.fav-art [data-art="deathparade-4"] { width: 165%; left: -22%; top: -5% }
+.fav-art [data-art="sakamoto-0"] { width: 151.5%; left: -51.5%; top: 0% }
+.fav-art [data-art="maoujou-0"] { width: 108.7%; left: -2.2%; top: 0% }
+.fav-art [data-art="maoujou-1"] { width: 106.4%; left: 0%; top: 0% }
+.fav-art [data-art="maoujou-2"] { width: 131.6%; left: -14.5%; top: 0% }
+.fav-art [data-art="zetsubou-0"] { width: 103.1%; left: -3.1%; top: -5.1% }
+.fav-art [data-art="zetsubou-1"] { width: 140.8%; left: -20.4%; top: -8.9% }
+.fav-art [data-art="zetsubou-2"] { width: 163.9%; left: -43.4%; top: -9% }
+.fav-art [data-art="zetsubou-4"] { width: 169.5%; left: -28%; top: -32.6% }
+.fav-art [data-art="megane-0"] { width: 184%; left: 0%; top: 0% }
+.fav-art [data-art="megane-1"] { width: 105.3%; left: -5.3%; top: -11.7% }
+.fav-art [data-art="megane-2"] { width: 258.8%; left: -123.4%; top: -0.5% }
+.fav-art [data-art="megane-3"] { width: 258.8%; left: -126%; top: -0.5% }
+.fav-art [data-art="megane-4"] { width: 258.8%; left: -76.8%; top: -0.5% }
+.fav-art [data-art="insomnia-0"] { width: 215%; left: -7%; top: 0% }
+.fav-art [data-art="insomnia-1"] { width: 147.1%; left: -4.4%; top: -54.2% }
+.fav-art [data-art="insomnia-3"] { width: 250%; left: -46%; top: -42% }
+.fav-art [data-art="principal-0"] { width: 100%; left: 0%; top: -7.4% }
+.fav-art [data-art="principal-1"] { width: 127.6%; left: -16.3%; top: -2% }
+.fav-art [data-art="principal-2"] { width: 165%; left: -24%; top: -5% }
+.fav-art [data-art="principal-3"] { width: 153.8%; left: -13.1%; top: 0% }
+.fav-art [data-art="principal-4"] { width: 128.2%; left: -28.2%; top: -1% }
+.fav-art [data-art="hinamatsuri-0"] { width: 133.3%; left: -33.3%; top: 0% }
+.fav-art [data-art="hinamatsuri-1"] { width: 241%; left: -141%; top: -55% }
+.fav-art [data-art="dxd-0"] { width: 263.2%; left: -76.3%; top: 0% }
+.fav-art [data-art="dxd-2"] { width: 238.1%; left: -64.3%; top: 0% }
+.fav-art [data-art="dxd-3"] { width: 161.3%; left: -35.5%; top: 0% }
+.fav-art [data-art="remake-0"] { width: 185.2%; left: -38.9%; top: -5% }
+.fav-art [data-art="remake-1"] { width: 159%; left: -28%; top: -6% }
+.fav-art [data-art="remake-2"] { width: 159%; left: -31%; top: -11% }
+.fav-art [data-art="remake-3"] { width: 181.8%; left: -19.1%; top: -9.1% }
+.fav-art [data-art="remake-4"] { width: 162%; left: -34%; top: -36% }
+.fav-art [data-art="trinityseven-0"] { width: 100%; left: 0%; top: -43% }
+.fav-art [data-art="trinityseven-1"] { width: 100%; left: 0%; top: -29% }
+.fav-art [data-art="trinityseven-2"] { width: 100%; left: 0%; top: -17% }
+.fav-art [data-art="trinityseven-3"] { width: 100%; left: 0%; top: -27% }
+.fav-art [data-art="trinityseven-4"] { width: 100%; left: 0%; top: -12% }
+
+
+/* Keep the selected face in frame across wide and narrow review cards. */
+.fav-banner, .fav-backdrop, .fav-banner::before {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.fav-banner { isolation: isolate; background: linear-gradient(115deg, var(--fundo), var(--cor), var(--fundo2)) }
+.fav-banner .fav-art {
+  inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  aspect-ratio: 1; background: transparent; border: none;
+}
+.fav-backdrop { z-index: -2; filter: blur(13px) saturate(1.25); transform: scale(1.15); opacity: .75 }
+.fav-backdrop .fav-art { width: 100% }
+.fav-banner::before {
+  content: ""; z-index: -1;
+  background: radial-gradient(circle, var(--fundo) 20%, transparent 25%) 0 0 / 9px 9px,
+    linear-gradient(105deg, var(--fundo), transparent 45% 55%, var(--fundo2));
+  opacity: .6; mask-image: linear-gradient(90deg, black, transparent 40% 60%, black);
+}
+.fav-wide { height: 132%; mask-image: linear-gradient(90deg, transparent, black 20% 80%, transparent) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fav-wide { transition: transform .55s var(--sai) }
+  .re-a:hover .fav-wide { transform: translate(-50%, -50%) scale(1.04) }
+}

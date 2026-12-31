@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fontes.css">
-<link rel="stylesheet" href="css/site.css?v=2">
-<link rel="stylesheet" href="css/palco.css">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/palco.css?v=11">
 <link rel="stylesheet" href="css/conta.css">
-<link rel="stylesheet" href="/css/club.css?v=9"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/css/deck.css?v=5"></head>
+<link rel="stylesheet" href="/css/club.css?v=9"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/css/deck.css?v=14"></head>
 <body>
 <a class="pula" href="#lista">Ir para a lista de animes</a>
 
@@ -128,17 +128,37 @@
  </div>
  <div id="tierBoard">
   <div class="boardHead">
-   <div><h3 id="tierTitle">Tier list de OP</h3><p id="tierProgress"></p></div>
+   <div><h3 id="tierTitle">Tier list</h3><p id="tierProgress"></p><div class="tierMeter"><i id="tierMeter"></i></div></div>
    <label class="campo"><span>Ver lista de</span><select id="tierMember"></select></label>
   </div>
-  <div id="tierGrid"></div>
-  <div class="boardHead unranked">
-   <h4 id="pendingTitle">Sem nota</h4>
-   <label class="campo"><span class="so">Buscar faixa sem nota</span><input type="search" id="trackSearch" placeholder="Anime, música ou artista"></label>
+  <div id="tierTools">
+   <div id="tierTypes" role="group" aria-label="Tipo de faixa na tier list"></div>
+   <div class="tierOptions">
+    <button data-act="tierCompact" aria-pressed="false" id="tierCompact" title="Modo compacto" aria-label="Modo compacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Compacta</span></button>
+    <button data-act="tierUndo" id="tierUndo" disabled title="Desfazer última mudança" aria-label="Desfazer última mudança"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12h-3"/></svg><span>Desfazer</span></button>
+    <button data-act="jumpQueue" id="jumpQueue">Sem nota</button>
+   </div>
   </div>
-  <div id="songQueue"></div>
-  <p class="recordHelp">Toque numa capa para ouvir a faixa. Use “Assistir ao clipe” para ver o vídeo. Na sua lista, use as letras de S a F ou arraste a capa para uma linha. As notas ficam visíveis para quem tiver o link.</p>
+  <p id="tierTip"></p>
+  <div class="tierLayout">
+   <div id="tierGrid"></div>
+   <div id="unranked">
+    <h4 id="pendingTitle">Sem nota</h4>
+    <label class="campo"><span class="so">Buscar faixa sem nota</span><input type="search" id="trackSearch" placeholder="Anime, faixa ou artista"></label>
+    <div id="songQueue"></div>
+   </div>
+  </div>
+  <p id="orderStatus" role="status" aria-live="polite"></p>
+  <p class="recordHelp">A primeira faixa de cada linha é a favorita. As listas ficam visíveis para quem tem o link.</p>
  </div>
+ <dialog id="tierEdit" aria-labelledby="editTitle">
+  <button data-act="fecha" class="editClose" aria-label="Fechar"></button>
+  <div id="editSong"></div>
+  <div class="gradeKeys" id="editRanks" role="group" aria-label="Escolher tier"></div>
+  <label class="campo"><span>Posição no tier</span><select id="editPosition"></select></label>
+  <div class="editActions"><button data-act="tierRemove" id="tierRemove">Tirar do tier</button><button data-act="tierApply" id="tierApply">Salvar</button></div>
+ </dialog>
+
 </section>
 
 <section id="raiox" aria-labelledby="tRaio">
@@ -175,7 +195,7 @@
         <label><span>Trilha e vozes</span><output id="rTo">8</output><input type="range" id="rT" min="0" max="10" value="8"></label>
         <label><span>Diversão</span><output id="rDo">8</output><input type="range" id="rD" min="0" max="10" value="8"></label>
       </div>
-      <label class="campo"><span>Personagem favorito</span><select id="rF"></select></label>
+      <label class="campo"><span>Personagem favorito</span><span class="favorite-field"><select id="rF"></select><span id="favPreview" aria-hidden="true"></span></span></label>
       <button class="bt" id="rOk">Publicar resenha</button>
     </div>
   </form>
@@ -238,8 +258,8 @@
 
 <script src="data.js?v=10"></script>
 <script src="musica.js"></script>
-<script src="palco.js?v=10"></script>
-<script src="deck.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="palco.js?v=11"></script>
+<script src="deck.js?v=14"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

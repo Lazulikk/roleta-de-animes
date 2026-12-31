@@ -316,7 +316,7 @@ function focaSe(k, ja) {
   tFoco = performance.now(); E.foco = k; mundo(k); avisa('foco', k);
 }
 function mundo(k, o = {}) {
-  papel(k, o); if (o.soCor) return; compoeNome(o.seco); if (!o.semGente) poeGente(); rotula();
+  papel(k, o); if (o.soCor) return; compoeNome(o.seco); poeGente(); rotula();
 }
 function papel(k = E.foco, o = {}) {
   const p = paletaDe(k); E.paleta = p; E.cF = hex(p.fundo); if (!montado) return; const s = raiz.style; s.setProperty('--pl-fundo', p.fundo); s.setProperty('--pl-fundo2', p.fundo2); s.setProperty('--pl-cor', p.cor); s.setProperty('--pl-luz', p.luz); s.setProperty('--pl-sup', p.sup);
@@ -463,23 +463,99 @@ function enquadra(d, w, h, desvio = 0) { // desvio: quanto o centro visível do 
   const [fx, fy] = ajuste(d._k)['q' + d._n], lado = .065, topo = .04, e = Math.max(w / iw / (1 - lado * 2), h / ih / (1 - topo)), cw = w / iw / e, ch = h / ih / e, x = lim(fx - cw / 2 - desvio / iw / e, lado, 1 - lado - cw), y = lim(fy - ch * .47, topo, 1 - ch);
   s.width = iw * e + 'px'; s.height = ih * e + 'px'; s.left = -x * iw * e + 'px'; s.top = -y * ih * e + 'px';
 }
-async function poeGente() {
-  if (!montado || !L.W) return; const eu = ++vezGente, k = E.foco, a = achaAnime(k), rm = poucoMov(), atual = el.gente.lastElementChild;
-  const sai = v => { if (rm) return v.remove(); v.animate([{ opacity: v._quadro ? 1 : 0, transform: v._quadro ? 'translate3d(112%,0,0)' : 'translate3d(9%,3%,0)' }], { duration: 240, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' }).onfinish = () => v.remove(); };
-  if (atual?._k === k && !E.girando && !atual._vai) return medeGente(atual); for (const v of el.gente.children) if (!v._vai) { v._vai = true; sai(v); }
-  if (a?.extra || a?.posterOnly || !temArte(a) || E.girando) return; const i = new Image; i.src = url(k, 1); try { await i.decode(); } catch { return; } if (eu !== vezGente) return;
-  const d = emQuadro(k, 1, i, false); d._i = i; medeGente(d); el.gente.append(d); raiz.classList.toggle('pl-comquadro', d._quadro); if (rm) return;
-  if (d._quadro) { d.animate([{ transform: 'translate3d(108%,0,0)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.16,1,.3,1)' }); i.animate([{ transform: 'translate3d(-46%,0,0) scale(1.12)' }, { transform: 'none' }], { duration: 820, easing: 'cubic-bezier(.16,1,.3,1)' }); }
-  else d.animate([{ opacity: 0, transform: 'translate3d(16%,2%,0) scale(1.04)' }, { opacity: 1, offset: .3 }, { opacity: 1, transform: 'none' }], { duration: 640, easing: 'cubic-bezier(.16,1,.3,1)' });
+// Source, horizontal center, hairline and visible height (fractions of the original).
+const portraits = {
+  blackbullet: ['stage/blackbullet.png', .195, .058, .265],
+  charlotte: ['stage/charlotte.png', .463, .017, .49],
+  deathparade: ['stage/deathparade.png', .51, 0, .375],
+  dxd: ['stage/dxd.png', .51, .03, .475],
+  foolnight: ['stage/foolnight.webp', .50, .038, .38],
+  fournin: ['stage/fournin.png', .47, 0, .485],
+  fourseasons: ['stage/fourseasons.png', .51, .09, .525],
+  greatpretender: ['stage/greatpretender.png', .50, .065, .36],
+  hinamatsuri: ['stage/hinamatsuri.png', .225, .06, .51],
+  insomnia: ['u_insomnia_1.webp', .5, 0, .97],
+  lv1maou: ['stage/lv1maou.png', .51, .019, .46],
+  maoujou: ['u_maoujou_1.webp', .5, 0, .62],
+  megane: ['stage/megane.png', .5, 0, .48],
+  oddtaxi: ['stage/oddtaxi.webp', .5, 0, .84],
+  overgeared: ['stage/overgeared.png', .45, .022, .96],
+  principal: ['stage/principal.webp', .5, .02, .55],
+  remake: ['stage/remake.png', .455, .045, .44],
+  sakamoto: ['u_sakamoto_2.webp', .5, 0, .76],
+  trinityseven: ['stage/trinityseven.png', .40, 0, .45],
+  zetsubou: ['u_zetsubou_1.webp', .5, 0, .5]
+};
+
+function portraitFor(a) {
+  return a && !a.novo && Object.hasOwn(portraits, a.k) ? portraits[a.k] : null;
 }
-function medeGente(d) {
-  const { W, H, topo, pe, largo } = L, nome = d._k + '_1', solto = INTEIROS.has(nome) || largo && GRUPOS.has(nome), ar = d._i.naturalWidth / d._i.naturalHeight, s = d.style; d._quadro = !solto; d.classList.toggle('qd-so', solto); d.classList.toggle('qd-livre', solto); (solto ? d : d.querySelector('.qd-papel')).append(d._i);
-  let x, y, w, h; const borda = L.cx + L.alt * POSTER * .575; // lado direito do pôster da frente
-  if (solto && largo) { const x0 = borda - 34, vao = W - x0, pode = GRUPOS.has(nome) ? 1.1 : 1; h = Math.min((H - topo * .6) * .9, vao * pode / ar); w = h * ar; x = pode > 1 ? x0 + 10 : x0 + (vao - w) * .45; y = H - h + (GRUPOS.has(nome) ? 10 : -10); }
-  else if (solto) { h = Math.min(H * .36, W * .44 / ar); w = h * ar; x = W - w - 4; y = H - pe + 14 - h; }
-  else if (largo) { x = borda + 12; w = W + 34 - x; y = topo + 22; h = H - pe - 100 - y; }
-  else { x = W * (W < 560 ? .6 : .62); w = W + 24 - x; h = Math.min(H * .27, w * 1.16); y = H - pe + 8 - h; }
-  Object.assign(s, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); enquadra(d, w, h);
+
+async function poeGente() {
+  if (!montado || !L.W) return;
+  const turn = ++vezGente, k = E.foco, a = achaAnime(k), reduced = poucoMov();
+  const current = el.gente.lastElementChild;
+  if (current && current.dataset.anime === k && !E.semNome && !current.exiting) return medeGente(current);
+  for (const old of [...el.gente.children]) {
+    if (old.exiting) continue;
+    old.exiting = true;
+    if (reduced) old.remove();
+    else old.animate([{ opacity: 0, transform: 'translateX(8%)' }],
+      { duration: 150, easing: 'ease-in', fill: 'forwards' }).onfinish = () => old.remove();
+  }
+  if (!a || E.semNome) return;
+  const card = document.createElement('div');
+  card.className = 'stage-art';
+  card.dataset.anime = k;
+  card.innerHTML = '<div class="stage-panel"></div><div class="stage-window"></div><i></i>';
+  const windowArt = card.querySelector('.stage-window');
+  const art = portraitFor(a);
+  const sources = [];
+  if (art) sources.push('img/' + art[0]);
+  if (temArte(a)) sources.push('img/b_' + k + (a.extra ? '.jpg' : '.webp'), 'img/p_' + k + (a.extra ? '.jpg' : '.webp'));
+  for (const src of sources) {
+    const img = new Image();
+    img.alt = '';
+    img.draggable = false;
+    img.src = src;
+    try { await img.decode(); } catch { if (turn !== vezGente) return; continue; }
+    if (turn !== vezGente) return;
+    if (art && src === 'img/' + art[0]) {
+      const [, center, top, height] = art;
+      img.style.height = 96 / height + '%';
+      img.style.top = 3 - 96 * top / height + '%';
+      img.style.transform = 'translateX(-' + center * 100 + '%)';
+    } else {
+      card.classList.add('stage-scene');
+      img.style.objectPosition = 100 * ajuste(k).banner + '% 35%';
+    }
+    windowArt.append(img);
+    break;
+  }
+  if (!windowArt.firstChild) {
+    card.classList.add('stage-type');
+    windowArt.textContent = a.t;
+  }
+  medeGente(card);
+  el.gente.append(card);
+  if (!reduced) card.animate([
+    { opacity: 0, transform: 'translate3d(14%,4%,0) rotate(3deg) scale(.95)' },
+    { opacity: 1, offset: .42 },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 420, easing: 'cubic-bezier(.17,.82,.24,1)' });
+}
+
+function medeGente(card) {
+  const { W, H, topo, pe, largo, cx, cy, alt } = L;
+  const edge = largo ? cx + alt * POSTER * .54 : Math.min(W * .58, cx + alt * POSTER * .46);
+  const gap = largo ? Math.max(24, W * .035) : 5;
+  const space = W - edge - gap;
+  const limit = largo ? H - pe - 118 : H - pe + 5;
+  const h = Math.min(limit - topo - 8, space * 1.28, largo ? 680 : alt * .91);
+  const w = Math.min(space, h * 1.04);
+  const x = edge + (space - w) * .53;
+  const y = Math.max(topo + 4, Math.min(limit - h, cy - h * .56 + (largo ? 0 : alt * .24)));
+  Object.assign(card.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
 }
 
 // ---------------------------------------------------------------- 7. giro
@@ -490,7 +566,7 @@ function gira({ k, pos, lista, from }, { reduzido, start = performance.now() } =
   E.x = destino(d, from, .5) ?? E.x;
   const tr = trajeto(d, E.x, k, pos); if (!tr) return Promise.reject(new Error('Palco: anime fora da lista'));
   const g = G = { k, pos, tr, rapido, t0: start, tCor: 0 }; if (rapido) { const dx = volta(tr.alvo - E.x); g.x0 = E.x; g.x1 = E.x + dx; g.t0 += (tr.dur - .6) * 1000; g.dur = .6; } else g.dur = tr.dur;
-  E.girando = true; E.modo = 'gira'; E.sobre = null; ultIdx = null; clearTimeout(pendFoco); raiz.classList.add('pl-gira'); el.toque.setAttribute('aria-disabled', 'true'); new Image().src = temArte(achaAnime(k)) && !achaAnime(k).posterOnly ? url(k, 1) : 'data:,';
+  E.girando = true; E.modo = 'gira'; E.sobre = null; ultIdx = null; clearTimeout(pendFoco); raiz.classList.add('pl-gira'); el.toque.setAttribute('aria-disabled', 'true'); const portrait = portraitFor(achaAnime(k)); if (portrait) new Image().src = 'img/' + portrait[0];
   if (!rapido) { E.semNome = true; compoeNome(); poeGente(); fundo?.troca(E.paleta, TRAMA_GIRO); som('arranque'); }
   g.prom = new Promise(r => { g.fim = r; }); g.relogio = setTimeout(() => chega(g), Math.max(0, g.t0 + g.dur * 1000 - performance.now()) + 120); acorda(); return g.prom; // o relógio garante o fim com a aba oculta
 }
@@ -502,8 +578,8 @@ function passoGiro(agora) {
   const k = E.P[indiceVivo(E.x)].k; if (t > .55) passa(lim(.35 + (1 - v) * .55, 0, 1));
   if (k !== E.foco && t > .7 && agora - g.tCor > 360) {
     g.tCor = agora; tFoco = agora; E.foco = k;
-    if (t > 3 && pps < 2.6) { E.semNome = false; mundo(k, { semGente: true }); } else papel(k, { soCor: true }); avisa('foco', k);
-  } else if (t > 3 && pps < 2.6 && E.semNome) { E.semNome = false; mundo(E.foco, { semGente: true }); }
+    if (t > 3 && pps < 2.6) { E.semNome = false; mundo(k); } else papel(k, { soCor: true }); avisa('foco', k);
+  } else if (t > 3 && pps < 2.6 && E.semNome) { E.semNome = false; mundo(E.foco); }
 }
 function chega(g) {
   if (G !== g) return; G = null; clearTimeout(g.relogio); E.x = mod(g.tr.alvo, E.T); E.v = 0; E.giro = 0; E.modo = 'livre'; E.girando = false; E.semNome = false; E.brilho = 1; raiz.classList.remove('pl-gira'); el.toque.removeAttribute('aria-disabled');

@@ -33,35 +33,6 @@
 .gradeKeys button:hover:not(:disabled){transform:translateY(-2px)}
 .gradeKeys button[aria-pressed=true]{outline:3px solid var(--sobre-cor);outline-offset:2px;border-color:var(--band)}
 .gradeKeys button[disabled][aria-pressed=false]{opacity:.5}
-#tierBoard{padding:clamp(38px,5vw,74px) var(--edge);background:var(--fundo2);color:#fff;--tx:#fff;--tx2:#fff;--campo:#ffffff1a}
-#tierBoard :focus-visible{outline:3px solid var(--luz);outline-offset:2px}
-.boardHead{margin-bottom:22px}
-.boardHead h3{font-size:clamp(40px,4.4vw,72px);line-height:1;letter-spacing:-.045em}
-#tierProgress{margin-top:8px;overflow-wrap:anywhere}
-.boardHead .campo{width:min(100%,310px)}
-#tierBoard input::placeholder{color:#fff;opacity:.85}
-.tierRow{border-radius:11px;overflow:hidden;background:var(--sup);gap:0;margin-bottom:5px;min-height:84px}
-.tierRow>strong{background:var(--band);min-width:clamp(58px,8vw,110px);align-self:stretch;font-weight:900;color:#14131a;display:grid;place-items:center;font-size:34px}
-.tierRow>div{padding:9px 14px;flex-wrap:wrap;gap:9px;min-width:0;flex:1}
-.emptyRank{color:#fff9;font-size:14px;padding-inline:10px}
-.tierRow.dropSong,#songQueue.dropSong{outline:3px dashed var(--luz);outline-offset:-4px}
-.boardHead.unranked{margin:40px 0 20px}
-.boardHead h4{font-size:28px;font-weight:900}
-#songQueue{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.songTile{text-align:left;border-radius:10px;min-width:0;background:#ffffff0e;padding:7px 12px 7px 7px;line-height:1.3}
-.songTile[draggable=true]{cursor:grab}
-.songTile[aria-current=true]{box-shadow:inset 0 0 0 2px var(--luz)}
-.songTile:hover{background:#ffffff20}
-.songTile>span:first-child{width:56px;height:72px;border-radius:6px;flex-shrink:0;overflow:hidden;position:relative}
-.songTile img{width:100%;height:100%;object-fit:cover}
-.songTile b{position:absolute;bottom:0;left:0;background:#0c0d1adb;color:#fff;padding:3px 5px;font-size:12px;border-top-right-radius:6px}
-.songTile>span:last-child{min-width:0}
-.songTile strong,.songTile small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.songTile strong{font-size:16px;font-weight:900}
-.songTile small{font-size:14px;margin-top:4px}
-.tileMini{padding:4px;max-width:206px;flex:1 1 165px}
-.tileMini>span:first-child{width:46px;height:60px}
-.recordHelp{font-size:15px;margin-top:24px;max-width:740px}
 @media(max-width:819px){
  #trilha .vitrola{grid-template-columns:minmax(0,1fr);gap:4px}
  #trilha .prato{width:min(76vw,310px);translate:none}
@@ -75,13 +46,7 @@
  .gradeKeys button{height:46px;font-size:18px}
  .songNav{gap:7px;margin-top:16px}
  .songNav button{height:40px;width:40px}
- .tierRow>div{padding:8px;gap:6px}
- .tileMini{max-width:100%;flex:1 1 100%}
- .tierRow{min-height:68px}
- .boardHead .campo{width:100%}
- .emptyRank{padding:0}
 }
-#tierBoard{scroll-margin-top:var(--topo)}
 #songTypes button,.gradeKeys button{text-align:center}
 #quickRank .gradeKeys{gap:10px}
 #songActions>button:first-child{font-weight:900}
@@ -108,4 +73,148 @@
  #trilha #songClip{border-radius:10px}
  .deckTools{gap:4px 12px}
  #toggleClip{padding:9px 14px;min-height:42px;font-size:15px}
+}
+#trilha{overflow:clip}
+#tierBoard{
+ --sheet:color-mix(in srgb,var(--fundo2) 48%,#0e1221);
+ --panel:color-mix(in srgb,var(--sup) 30%,#191f30);
+ --tx:#fff;--tx2:#dce1ec;--campo:#ffffff14;
+ padding:clamp(28px,4vw,60px) var(--edge) 32px;color:white;
+ background:var(--sheet);scroll-margin-top:var(--topo)
+}
+#tierBoard :focus-visible,#tierEdit :focus-visible{outline:3px solid white;outline-offset:2px}
+.boardHead{gap:20px;margin-bottom:16px}
+.boardHead>div{min-width:0;flex:1}
+.boardHead h3{font-size:clamp(38px,4.4vw,66px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere}
+#tierProgress{margin:10px 0;font-size:15px;color:#e2e6f5}
+.tierMeter{max-width:360px;height:5px;border-radius:6px;background:#ffffff20;overflow:hidden}
+#tierMeter{display:block;height:100%;background:var(--cor)}
+.boardHead .campo{width:min(100%,270px)}
+#tierTools,.tierOptions,#tierTypes,#tierTypes button,#songTypes button,.tierOptions button,.tileMain,.editActions,#editSong{display:flex;align-items:center}
+#tierTools{position:sticky;top:calc(var(--topo) + var(--extra,0px));z-index:5;justify-content:space-between;background:var(--sheet);padding:10px 0;gap:10px;box-shadow:0 7px 0 var(--sheet)}
+#tierTypes{padding:4px;gap:4px;background:#0004;border:1px solid #ffffff20;border-radius:15px}
+#tierTypes button,#songTypes button{padding:9px 16px;gap:8px;min-height:46px;justify-content:center;line-height:1.15;font-size:16px;font-weight:800}
+#tierTypes button{border-radius:11px;color:#dce1f2}
+#tierTypes button[aria-pressed=true]{color:var(--sobre-cor);background:var(--cor)}
+#tierTypes b,#songTypes button b{font-size:14px;font-weight:900;margin:0;border:1px solid currentColor;border-radius:5px;padding:2px 4px}
+#tierTypes small,#songTypes small{font-size:14px;font-variant-numeric:tabular-nums}
+.tierOptions{gap:6px}
+.tierOptions button{height:44px;padding:0 14px;justify-content:center;gap:8px;background:#ffffff0e;border:1px solid #ffffff24;border-radius:11px;font-weight:700;font-size:14px}
+.tierOptions svg,.editClose svg,.tileListen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tierOptions [aria-pressed=true]{background:white;color:#171829}
+.tierOptions button:disabled{opacity:.55}
+#jumpQueue{display:none}
+#tierTip,.recordHelp,#orderStatus{font-size:14px;line-height:1.5;color:#ced5ea}
+#tierTip{margin:12px 0 20px}
+#tierTip button{text-decoration:underline;font-weight:800;color:white}
+#orderStatus:not(:empty){margin-top:16px;color:#fff}
+.recordHelp{margin-top:12px}
+.tierLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(288px,25vw,400px);gap:22px;align-items:start}
+#tierGrid{display:grid;gap:6px;min-width:0}
+.tierRow{position:relative;gap:0;min-width:0;min-height:90px;border-radius:12px;background:var(--panel)}
+.tierRow>strong{align-self:stretch;width:clamp(56px,5vw,84px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--band);color:#161526;font-weight:900;font-size:34px;line-height:1;border-radius:12px 0 0 12px}
+.tierRow>strong small{font-size:13px;font-weight:800}
+.tierRow .tierLane{padding:9px 12px;gap:10px;min-width:0;flex:1;flex-wrap:wrap}
+.emptyRank{font-size:14px;color:#b7bfd5;padding-left:8px}
+#unranked{display:flex;flex-direction:column;position:sticky;top:calc(var(--topo) + var(--extra,0px) + 90px);max-height:clamp(320px,100dvh - var(--topo) - 124px,750px);padding:16px;gap:12px;background:var(--panel);border-radius:14px;border:1px solid #ffffff1c;min-width:0}
+#pendingTitle{font-size:22px;font-weight:900;line-height:1.2}
+#tierBoard input{min-height:44px;padding:9px 12px;border-radius:9px;background:#0003}
+#tierBoard input::placeholder{color:#ced5ea}
+#songQueue{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow-y:auto;scrollbar-width:thin;min-height:70px;padding:4px}
+#songQueue p{font-size:15px;color:#dce1ec}
+.songTile{gap:0;min-width:0;position:relative;isolation:isolate;border-radius:9px;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff09;line-height:1.25;user-select:none;-webkit-user-select:none}
+.songTile[aria-current=true]{box-shadow:inset 0 0 0 2px var(--luz)}
+.tileMini{flex:1 1 196px;max-width:248px}
+.tileMain{flex:1;min-width:0;gap:9px;padding:5px 0 5px 6px;min-height:58px;border-radius:8px;text-align:left;scroll-margin-top:calc(var(--topo) + 100px)}
+.tileArt{display:block;width:48px;height:62px;flex:none;overflow:hidden;position:relative;border-radius:6px}
+.tileArt img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tileArt b,.tileArt em{position:absolute;left:0;bottom:0;color:white;background:#10111ce6;padding:2px 4px;font-size:12px;border-radius:0 5px 0 0;font-weight:900}
+.tileArt em{bottom:auto;top:0;min-width:18px;text-align:center;font-style:normal;color:#111322;background:var(--band);border-radius:0 0 5px 0}
+.tileNames{min-width:0}
+.tileNames strong,.tileNames small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tileNames strong{font-size:15px;font-weight:900}
+.tileNames small{font-size:14px;color:#d5d9ea;margin-top:4px}
+.tileListen,.editClose{display:grid;place-items:center;flex:none;width:38px;height:44px;border-radius:8px}
+.tileListen svg{width:17px;height:17px;fill:currentColor}
+.tileGrip{width:10px;flex:none;height:24px;background:radial-gradient(circle,#ffffff9c 1.3px,transparent 1.5px) center/5px 6px}
+.editable .tileMain{cursor:grab}
+.editable .tileArt,.tileGrip{touch-action:none}
+.sorting *{cursor:grabbing!important}
+.moving{opacity:.4}
+.tierRow.dropSong,#unranked.dropSong{outline:2px dashed var(--band,#fff);outline-offset:-2px}
+.insertBefore::before,.insertAfter::after{content:"";position:absolute;top:-3px;bottom:-3px;width:4px;border-radius:4px;background:#fff;box-shadow:0 0 10px var(--band)}
+.insertBefore::before{left:-7px}
+.insertAfter::after{right:-7px}
+.verticalMark.insertBefore::before,.verticalMark.insertAfter::after{left:0;right:0;width:auto;height:4px}
+.verticalMark.insertBefore::before{top:-6px;bottom:auto}
+.verticalMark.insertAfter::after{bottom:-6px;top:auto}
+.tierGhost{position:fixed;top:0;left:0;pointer-events:none;z-index:1000;background:#fff;color:#191522;box-shadow:0 8px 26px #0006;padding:9px 15px;border-radius:10px;font-weight:900;max-width:min(280px,78vw);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.compact .tierLane{gap:9px;padding:7px 10px}
+.compact .tierRow{min-height:74px}
+.compact .tileMini{flex:none;background:none}
+.compact .tileMini .tileMain{padding:0}
+.compact .tileMini .tileNames,.compact .tileMini .tileGrip,.compact .tileMini .tileListen{display:none}
+.compact .tileMini .tileArt{width:54px;height:70px;box-shadow:0 2px 6px #0003}
+.compact .tileMini[aria-current=true] .tileArt{outline:2px solid var(--luz)}
+#tierEdit{width:min(460px,calc(100% - 26px));max-height:90dvh;overflow:auto;border-radius:20px;padding:24px;background:#1c2133;color:#fff;--tx:#fff;--tx2:#dae0f1;--campo:#ffffff18;box-shadow:0 20px 100px #0007}
+.editClose{position:absolute;right:8px;top:8px}
+#editSong{gap:16px;padding-right:16px;overflow-wrap:anywhere}
+#editSong img{width:72px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+#editSong h3{font-size:22px;margin:5px 0;line-height:1.15}
+#editSong small,#editSong p{font-size:14px;color:#ced5ea}
+#editRanks{margin:24px 0;gap:8px}
+#editRanks button{height:46px;min-width:0;border-radius:9px;font-size:20px}
+#editRanks button[aria-pressed=true]{outline-color:white}
+.editActions{margin-top:24px;gap:12px;justify-content:space-between}
+.editActions button{min-height:46px;font-size:15px;font-weight:800}
+#tierApply{background:var(--cor);color:var(--sobre-cor);border-radius:30px;padding:9px 18px;margin-left:auto}
+@media(hover:hover){
+ .songTile:hover,.tileListen:hover,.tierOptions button:not(:disabled):not([aria-pressed=true]):hover,.editClose:hover{background:#ffffff1e}
+}
+@media(max-width:1100px){
+ .tierOptions button{padding-inline:10px}
+ .tierOptions button span{display:none}
+ .tierLayout{gap:12px}
+ .tierRow .tierLane{padding-inline:9px}
+}
+@media(max-width:899px){
+ .tierLayout{grid-template-columns:minmax(0,1fr);gap:18px}
+ #unranked{max-height:none;position:static;scroll-margin-top:calc(var(--topo) + 95px)}
+ #songQueue{grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));overflow:visible;padding:0}
+ #jumpQueue{display:flex}
+ #tierTip span{display:none}
+ .boardHead .campo{width:210px}
+ .tileMini{max-width:none}
+ #tierTypes button,#songTypes button{padding-inline:10px;font-size:14px}
+}
+@media(max-width:710px){
+ #tierTypes span,#songTypes b{display:none}
+ #tierTypes button{min-height:40px;padding:6px 9px}
+ #tierTypes button b{border:none;padding:0;font-size:16px}
+ #tierTypes small{font-size:13px}
+ .tierOptions button{padding-inline:8px}
+ .tierOptions{gap:4px}
+ .tierRow{min-height:66px}
+ .tierRow>strong{width:44px;font-size:28px}
+ .tierRow .tierLane{padding:7px 9px;gap:8px}
+ .tileArt{width:45px;height:58px}
+ .tileGrip{height:38px}
+ .tileListen{width:44px}
+ .boardHead{gap:12px}
+ .boardHead>div,.boardHead .campo{flex:1 1 100%;width:100%}
+ .boardHead .campo{display:flex;align-items:center;gap:12px}
+ .boardHead .campo span{white-space:nowrap}
+ .boardHead select{min-width:0}
+ #tierTools{gap:4px}
+ #tierTip{margin-top:8px}
+ .compact .tileMini .tileArt{width:45px;height:58px}
+ #tierEdit{padding:18px}
+ #tierApply{padding-inline:14px}
+}
+@media(max-width:390px){
+ #tierTypes small{display:none}
+ #tierTypes button{padding-inline:7px;min-width:42px}
+ #tierBoard{padding-inline:12px}
+ #jumpQueue{font-size:13px}
+ #tierTypes button{min-height:44px}
 }

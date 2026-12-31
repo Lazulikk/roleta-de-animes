@@ -29,9 +29,55 @@
 .qd-papel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--qd-fundo) 36%, transparent 39%) 0 0 / 18px 18px, radial-gradient(circle, var(--qd-fundo) 36%, transparent 39%) 9px 9px / 18px 18px; opacity: .22; -webkit-mask: linear-gradient(215deg, #000, transparent 60%); mask: linear-gradient(215deg, #000, transparent 60%) }
 .qd img { position: absolute; display: block; max-width: none; will-change: transform }
 .qd-so .qd-corte { display: none }
-.pl-gente .qd img { transform-origin: 50% 100%; scale: calc(1 + var(--batida) * .014) }
+.stage-art {
+  position: absolute; isolation: isolate; container-type: size;
+  --panel: polygon(13% 23%, 100% 11%, 91% 89%, 0 100%);
+  --ink: color-mix(in srgb, var(--pl-fundo) 74%, #080e22);
+  --rim: clamp(2px, .8cqw, 5px);
+}
+.stage-art::before, .stage-panel, .stage-panel::before, .stage-window {
+  content: ""; position: absolute; inset: 0;
+}
+.stage-art::before {
+  clip-path: var(--panel); transform: translate(-2.3%, 2.4%); background: var(--ink);
+}
+.stage-panel { clip-path: var(--panel); background: var(--pl-luz) }
+.stage-panel::before {
+  inset: var(--rim); clip-path: var(--panel);
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 30%, var(--pl-fundo) 115%),
+    repeating-conic-gradient(from 22deg at 48% 55%, #fff2 0deg 3deg, transparent 3deg 15deg),
+    linear-gradient(140deg, var(--pl-luz), var(--pl-cor) 67%);
+}
+.stage-panel::after {
+  content: ""; position: absolute; inset: 0; opacity: .38;
+  background: radial-gradient(var(--ink) 24%, transparent 28%) 0 0 / 2.5cqw 2.5cqw;
+  mask-image: linear-gradient(40deg, black, transparent 45%, transparent 61%, black);
+}
+.stage-window {
+  clip-path: polygon(0 0, 100% 0, 100% 11%, 91% 89%, 0 100%);
+  filter: drop-shadow(0 0 var(--rim) #ffffffb0) drop-shadow(var(--rim) var(--rim) 0 #fff) drop-shadow(0 1cqw 0 var(--ink));
+}
+.stage-window img {
+  position: absolute; left: 50%; width: auto; max-width: none; max-height: none;
+}
+.stage-art[data-anime="blackbullet"] img { clip-path: polygon(0 5%,28% 5%,30% 14%,29.7% 19%,33% 36%,0 36%) }
+.stage-art[data-anime="hinamatsuri"] img { clip-path: inset(0 60% 36% 0) }
+.stage-art i {
+  position: absolute; left: -3%; bottom: -1%; width: 97%; height: 14%;
+  background: var(--pl-luz); clip-path: polygon(0 89%, 100% 0, 91% 22%, 3% 100%);
+}
+.stage-scene .stage-window, .stage-type .stage-window {
+  inset: var(--rim); clip-path: var(--panel); filter: none;
+}
+.stage-scene img { left: 0; width: 100%; height: 100%; object-fit: cover }
+.stage-type .stage-window {
+  display: grid; place-items: center; padding: 22% 12% 10%; color: var(--ink);
+  font-size: 8cqw; font-weight: 900; line-height: 1.08; text-align: center; overflow-wrap: anywhere;
+}
+
 .pl-sombra { width: 100%; height: 100%; pointer-events: none; opacity: .8; transition: opacity .4s; background: radial-gradient(46% 70% at 88% 74%, var(--pl-fundo) 8%, transparent 78%) }
-.pl-gira .pl-sombra, .pl-comquadro .pl-sombra { opacity: 0 }
+.pl-gira .pl-sombra { opacity: 0 }
 /* apoio para o texto do site: a cor do fundo sobe da base */
 .pl-veu { width: 100%; height: 100%; pointer-events: none; background: linear-gradient(to top, var(--pl-fundo) calc(var(--pl-pe, 200px) * .7), transparent calc(var(--pl-pe, 200px) * 1.35)) }
 .pl-largo .pl-veu { background: linear-gradient(to top, var(--pl-fundo) 4%, transparent calc(var(--pl-pe, 200px) * 1.05)) }

@@ -2,6 +2,16 @@
 
 Uma roleta para o clube escolher o próximo anime. O grupo pode dar a mesma chance a cada título ou aumentar as chances com votos. O mural guarda as indicações, as resenhas e o histórico de sorteios.
 
+## Roleta e resenhas
+
+A roleta mostra as [ilustrações dos animes](stage-art.md) ao lado das capas. Cada resenha tem um banner. Ao escolher um [personagem favorito](favorite-art.md), o retrato dele aparece no banner.
+
+## Tier list de OP e ED
+
+Na seção **OP & ED**, alterne entre **Aberturas** e **Encerramentos**. Cada pessoa tem duas listas independentes. Para ordenar as faixas, arraste pela alça ou toque na capa e escolha o tier e a posição. Com o cartão em foco, use Alt + ← ou Alt + → para mudar a ordem dentro do mesmo tier.
+
+O botão **Desfazer** recupera movimentos da sessão atual. A [ordenação](lib/tier-order.ts) mantém as notas antigas na ordem do catálogo até a primeira alteração, sem exigir migração do banco.
+
 ## Executar localmente
 
 Use Node.js 24 e npm. Na primeira execução, instale as dependências, gere a configuração do Worker e crie as tabelas locais do D1.

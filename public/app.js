@@ -567,11 +567,66 @@ function raiox(T) {
 
 // ---------- resenhas ----------
 const SUB = [['h', 'História'], ['v', 'Visual'], ['t', 'Trilha e vozes'], ['d', 'Diversão']], REA = { sim: 'Concordo', nao: 'Discordo', riso: 'Ri alto' }, ESTA = { done: 'terminou', watching: 'está vendo', dropped: 'dropou' };
+function favoriteImage(a, name, eager) {
+  if (!name) return '';
+  const i = a?.ch.findIndex(([character]) => character === name) ?? -1;
+  if (i < 0) return '';
+  const key = a.k + '-' + i;
+  const folder = a.k === 'trinityseven' ? 'img/' : 'img/favorites/';
+  return `<img data-art="${key}" src="${folder}${key}.png" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}>`;
+}
+
+function reviewBanner(a, featured, name) {
+  const title = '<span class="re-title" aria-hidden="true">' + esc(a.t) + '</span>';
+  const image = favoriteImage(a, name, featured);
+  if (!image) return title + (a.novo ? '' : banner(a, featured));
+  return title + `<span class="fav-banner" aria-hidden="true">
+    <span class="fav-backdrop"><span class="fav-art">${image}</span></span>
+    <span class="fav-art fav-wide">${image}</span>
+  </span>`;
+}
+
+// Keep the title artwork visible even when both image requests fail.
+document.addEventListener('error', event => {
+  const img = event.target;
+  const cover = img.closest?.('.fav-banner');
+  if (cover) {
+    const a = A(cover.parentElement.dataset.k);
+    if (a) cover.outerHTML = banner(a, true);
+    else cover.remove();
+    return;
+  }
+  if (img.matches?.('.fav-art img')) {
+    const [key, index] = img.dataset.art.split('-');
+    const anime = A(key);
+    if (anime?.ch[index]) img.parentElement.innerHTML = rostoXY(index, anime.row, 100);
+    return;
+  }
+  if (!img.matches?.('.re-a img.banner')) return;
+  const a = A(img.parentElement.dataset.k);
+  if (!a || a.novo || img.getAttribute('src').startsWith('img/p_')) img.remove();
+  else img.src = 'img/p_' + a.k + (a.extra ? '.jpg' : '.webp');
+}, true);
+
+function favoritePortrait(a, name, preview = false) {
+  if (!name) return '';
+  const image = favoriteImage(a, name, preview);
+  if (!image) return preview ? '' : `<span class="fav-label">Favorito<b>${esc(name)}</b></span>`;
+  const portrait = `<span class="fav-portrait" aria-hidden="true"><span class="fav-art">${image}</span><span class="fav-heart">${ico('coracao')}</span></span>`;
+  if (preview) return portrait;
+  return `<span class="fav-pick"><span class="fav-label">Favorito<b>${esc(name)}</b></span>${portrait}</span>`;
+}
+
+function previewFavorite() {
+  const anime = A($('rA').value);
+  html('favPreview', favoritePortrait(anime, $('rF').value, true));
+}
+
 function revHTML([id, r], capa, vao = '') {
   const a = A(r.k); if (!a) return ''; const meu = r.by === uid, fechado = r.sp && !vistos.has(id) && !meu, longo = String(r.x || '').length > 260;
-  return `<article class="rev${capa ? ' capa' : ''}${longo ? ' longo' : ''}" data-ch="${esc(id)}" style="${mundo(a)}${vao}"><button class="re-a" data-act="ficha" data-k="${esc(a.k)}" aria-label="Ver ficha de ${esc(a.t)}">${capa ? poster(a) : banner(a)}</button><p class="re-n">${nota(+r.n || 0)}</p><div class="re-q">${rosto(r.by, capa ? 64 : 48)}<p><b>${esc(nomeDe(r.by))}</b><span>${ESTA[r.st] || 'viu'} ${esc(a.t)}</span></p></div>
+  return `<article class="rev${capa ? ' capa' : ''}${longo ? ' longo' : ''}" data-ch="${esc(id)}" style="${mundo(a)}${vao}"><button class="re-a" data-act="ficha" data-k="${esc(a.k)}" aria-label="Ver ficha de ${esc(a.t)}">${reviewBanner(a, capa, r.f)}</button><div class="re-score"><p class="re-n">${nota(+r.n || 0)}</p>${favoritePortrait(a, r.f)}</div><div class="re-q">${rosto(r.by, capa ? 64 : 48)}<p><b>${esc(nomeDe(r.by))}</b><span>${ESTA[r.st] || 'viu'} ${esc(a.t)}</span></p></div>
 ${fechado ? `<button class="bt vazado" data-act="spoiler" data-id="${esc(id)}">Tem spoiler. Mostrar o texto</button>` : r.x ? `<p class="re-x">${esc(r.x)}</p>` : ''}
-<div class="re-s">${SUB.map(([k, t]) => `<div><span>${t}</span><b>${+r.s?.[k] || 0}</b><i><i style="transform:scaleX(${(+r.s?.[k] || 0) / 10})"></i></i></div>`).join('')}</div><p class="re-m">${r.f ? `Favorito: ${esc(r.f)}. ` : ''}${dia(r.at)}${r.ed ? ', editada' : ''}</p>
+<div class="re-s">${SUB.map(([k, t]) => `<div><span>${t}</span><b>${+r.s?.[k] || 0}</b><i><i style="transform:scaleX(${(+r.s?.[k] || 0) / 10})"></i></i></div>`).join('')}</div><p class="re-m">${dia(r.at)}${r.ed ? ', editada' : ''}</p>
 <div class="re-r">${Object.entries(REA).map(([v, t]) => { const n = [...D.reacts.values()].filter(x => x.r === id && x.v === v).length; return `<button data-act="reage" data-id="${esc(id)}" data-v="${v}" aria-pressed="${D.reacts.get(id + '~' + uid)?.v === v}">${t}${n ? ` <b>${n}</b>` : ''}</button>`; }).join('')}${meu ? `<button data-act="editaRes" data-k="${esc(r.k)}">Editar</button><button data-act="apagaRes" data-id="${esc(id)}">Apagar</button>` : isAdmin()?`<button class="mod-remove" data-act="moderate" data-kind="review" data-id="${esc(id)}">Remover resenha</button>`:""}</div></article>`;
 }
 // grade sem buraco: cada fileira fecha a largura; s3 para telas largas, s2 para duas colunas
@@ -619,14 +674,14 @@ function opcoes() {
   const T = todos(), o = l => l.map(a => `<option value="${esc(a.k)}">${esc(a.t)}</option>`).join('');
   const pos = (id, h) => { const s = $(id); if (document.activeElement === s || s._h === h) return; const v = s.value; s._h = h; s.innerHTML = h; if ([...s.options].some(x => x.value === v)) s.value = v; };
   const sv = T.slice().sort((a, b) => est(b.k).sAt - est(a.k).sAt); pos('mkA', o(T.filter(a => !sorteado(a.k)))); pos('rA', o(sv)); $('rOk').disabled = !sv.length; $('fMarcar').hidden = !isAdmin() || !T.some(a => !sorteado(a.k)); $('fRes').classList.toggle('fechado', !sv.length);
-  const ja = D.reviews.has($('rA').value + '~' + uid); $('resTit').textContent = !sv.length ? 'Sorteie um anime para liberar as resenhas' : ja ? 'Editar a sua' : 'Escrever a sua'; $('rOk').textContent = ja ? 'Salvar mudanças' : 'Publicar resenha'; favs();
+  const ja = D.reviews.has($('rA').value + '~' + uid); $('resTit').textContent = !sv.length ? 'Sorteie um anime para liberar as resenhas' : ja ? 'Editar a sua' : 'Escrever a sua'; $('rOk').textContent = ja ? 'Salvar mudanças' : 'Publicar resenha'; favs(); previewFavorite();
   if (pronto && !rascOk && sv.length) { rascOk = true; poeRas(ler('rasc.'+uid, null)); }
 }
 let rascOk = false;
 const favs = () => { const a = A($('rA').value), h = '<option value="">Nenhum</option>' + (a?.ch || []).map(c => `<option>${esc(c[0])}</option>`).join(''), s = $('rF'); if (s._h !== h) { const v = s.value; s._h = h; s.innerHTML = h; if ([...s.options].some(x => x.value === v)) s.value = v; } };
 const CAMPOS = ['rA', 'rS', 'rN', 'rH', 'rV', 'rT', 'rD', 'rF', 'rX'];
 const enche = i => i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min) * 100 + '%');
-const saidas = () => { $('rNo').textContent = nota(+$('rN').value); for (const k of 'HVTD') $(`r${k}o`).textContent = $('r' + k).value; document.querySelectorAll('#fRes [type=range]').forEach(enche); };
+const saidas = () => { previewFavorite(); $('rNo').textContent = nota(+$('rN').value); for (const k of 'HVTD') $(`r${k}o`).textContent = $('r' + k).value; document.querySelectorAll('#fRes [type=range]').forEach(enche); };
 const pegaRas = () => ({ ...Object.fromEntries(CAMPOS.map(i => [i, $(i).value])), rP: $('rP').checked });
 function poeRas(r) { if (!r) return puxaRes(); if (![...$('rA').options].some(o => o.value === r.rA)) return puxaRes(); $('rA').value = r.rA; favs(); for (const i of CAMPOS) if (r[i] != null) $(i).value = r[i]; $('rP').checked = !!r.rP; saidas(); }
 function puxaRes() { const k = $('rA').value, r = D.reviews.get(k + '~' + uid), s = est(k).st; favs(); $('rS').value = r?.st || (s === 'paused' ? 'watching' : s) || 'done'; $('rN').value = r?.n ?? 8; for (const [c, i] of [['h', 'rH'], ['v', 'rV'], ['t', 'rT'], ['d', 'rD']]) $(i).value = r?.s?.[c] ?? 8; $('rF').value = r?.f || ''; $('rX').value = r?.x || ''; $('rP').checked = !!r?.sp; saidas(); guardar('rasc.'+uid, null); opcoes(); }

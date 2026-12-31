@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers'
 import { chatGPTSignInPath, chatGPTSignOutPath } from '../../chatgpt-auth'
+import { orderTier } from '../../../lib/tier-order'
 import trackIds from '../../../lib/tracks.json'
 import titles from '../../../lib/titles.json'
 import { z } from 'zod'
@@ -77,7 +78,15 @@ export async function POST(req:Request){
   if(!me&&c!=='people')return fail('Crie seu perfil para participar.',403)
   let data:any=null,unique:string|null=null
   if(c==='tiers' && trackIds.includes(k) && id===k+'~'+uid){
-    if(v!==null)data={rank:z.enum(['S','A','B','C','D','F']).parse(v?.rank)}
+    if(v!==null){
+      const {rank,before}=z.object({
+        rank:z.enum(['S','A','B','C','D','F']),before:text(100).min(1).nullish()
+      }).parse(v)
+      const moves=orderTier(trackIds,rows,uid,k,rank,before)
+      if(!moves)return fail('A ordem mudou. Confira a lista e tente de novo.',409)
+      if(moves.length)await db().batch(moves.map(item=>put(item.path,{rank,position:item.position})))
+      return reply({ok:true})
+    }
   }else if(c==='moderate' && admin && /^[a-f0-9]{32}$/.test(id)){
     const target='people/'+id, person=rows[target]
     const field=z.enum(['image','note']).parse(v?.field)
